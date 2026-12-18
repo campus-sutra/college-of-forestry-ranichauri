@@ -1,9 +1,9 @@
 // Starts the in-browser ERP (service worker + database), then loads the web app, and adds the demo panel.
 (() => {
-  const C = window.CC_DEMO, BASE = C.base;
+  const C = window.CC_DEMO, BASE = C.base, HOME = C.home || BASE + "app/";
   const map = (u) => {
     if (typeof u !== "string" || !u.startsWith("/") || u.startsWith("//") || u.startsWith(BASE)) return u;
-    if (u === "/" || u.startsWith("/#")) return BASE + "app/" + u.slice(1);
+    if (u === "/" || u.startsWith("/#")) return HOME + u.slice(1);
     const [p, rest = ""] = u.split(/(?=[?#])/);
     if (/^\/(site|learn|forms\/blank)(\/|$)/.test(p) && !/\.[a-z0-9]{1,5}$/i.test(p) && !p.endsWith("/")) return BASE + p.slice(1) + "/" + rest;
     return BASE + u.slice(1);
