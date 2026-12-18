@@ -76,7 +76,7 @@
     tab.onclick = () => toggle(body.hidden);
     box.querySelector(".ccd-reset").onclick = () => { if (confirm("Put back the original sample data? Everything you changed in this browser is lost.")) { say("Resetting…"); document.body.appendChild(cover); cover.classList.remove("ccd-done"); navigator.serviceWorker.controller.postMessage({ type: "cc-reset" }); } };
     document.body.appendChild(box);
-    fetch("/api/me").then((r) => { if (r.status === 401) toggle(true); });
+    fetch("/api/signed-in").then((r) => r.json()).then((s) => { if (!s.yes) toggle(true); }).catch(() => {});
   }
   async function signIn(login) {
     await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ login, password: C.password }) });
